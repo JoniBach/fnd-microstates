@@ -1,0 +1,39 @@
+# Data never enters this repository. See docs/data-governance.md.
+data/
+outputs/
+*.edf
+*.bdf
+*.gdf
+*.vhdr
+*.vmrk
+*.eeg
+*.set
+*.fdt
+*.fif
+*.fif.gz
+*.cnt
+*.e
+*.mff
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
