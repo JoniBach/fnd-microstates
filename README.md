@@ -41,6 +41,7 @@ adults before any patient data is involved.
 ## Where to read next
 
 - [Requirements](docs/requirements.md): scope, numbered requirements, milestones, glossary and sources.
+- [Results page](https://jonibach.github.io/fnd-microstates/): the first results as charts.
 - [Feasibility quick look](docs/feasibility-quick-look.md): whether a 2 millisecond difference can be measured on
   routine EEG.
 - [The study method](docs/method-from-paper.md): how the published study was done, what it found, and its limits.
