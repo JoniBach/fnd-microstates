@@ -4,7 +4,9 @@ A lightweight Python research tool that measures EEG microstates in resting-stat
 small dashboard. Its first job is to test one published finding: that microstate G lasts for a shorter time in people
 with functional neurological disorder (FND) than in healthy controls.
 
-**Status:** planning. The requirements are written and the work is ticketed. No analysis code exists yet.
+**Status:** planning, with one early result. A [quick look on open recordings](docs/feasibility-quick-look.md) found
+that microstate durations survive the move from 61 electrodes to the 19 of routine clinical EEG. The tool itself is
+not built yet.
 
 **Research use only.** This is a tool for testing a hypothesis. It is not a medical device and must not be used to
 inform the diagnosis or care of any person.
@@ -39,6 +41,8 @@ adults before any patient data is involved.
 ## Where to read next
 
 - [Requirements](docs/requirements.md): scope, numbered requirements, milestones, glossary and sources.
+- [Feasibility quick look](docs/feasibility-quick-look.md): whether a 2 millisecond difference can be measured on
+  routine EEG.
 - [The study method](docs/method-from-paper.md): how the published study was done, what it found, and its limits.
 - [Data governance](docs/data-governance.md): the rules that keep patient data out of this repository.
 - [Issues](../../issues): the planned work, grouped by milestone.
