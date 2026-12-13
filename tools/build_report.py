@@ -219,6 +219,12 @@ h3{font-size:1.05rem;margin:32px 0 8px}
 p{margin:0 0 12px}
 a{color:inherit}
 .lead{color:var(--ink2);font-size:1.05rem}
+.glance{display:grid;grid-template-columns:max-content 1fr;gap:10px 20px;background:var(--surface);
+border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin:0 0 24px}
+.glance dt{font-weight:600}
+.glance dd{margin:0;color:var(--ink2)}
+.glance dd strong{color:var(--ink)}
+@media (max-width:560px){.glance{grid-template-columns:1fr;gap:2px 0}.glance dd{margin:0 0 10px}}
 .crumb{color:var(--ink2);font-size:.9rem;margin:0 0 12px}
 .notice{border:1px solid var(--border);border-left:4px solid var(--ink2);background:var(--surface);
 padding:12px 16px;border-radius:6px;margin:16px 0 24px}
@@ -397,6 +403,26 @@ method and plans.</p>
 <p class="lead">A first test on open recordings from {people} healthy adults. Cutting a recording from 61
 electrodes to the 19 of routine clinical EEG barely changes how long each microstate lasts.</p>
 <p class="notice"><strong>Research use only.</strong> {html.escape(NOTICE[len("Research use only. ") :])}</p>
+
+<dl class="glance">
+<dt>The question</dt>
+<dd>Can routine clinical EEG, with 19 electrodes, measure microstate durations well enough to test the
+published FND finding?</dd>
+<dt>The worry</dt>
+<dd>That a 2 millisecond difference, found with 64 electrodes on research equipment, would be lost on routine
+equipment.</dd>
+<dt>Outcome for groups</dt>
+<dd><strong>Yes.</strong> Durations on 19 electrodes match those on 61 (r = {span(r_montage, 2)}). A study
+would need {n_clinical} people in each group against {n_research} on research equipment.</dd>
+<dt>Outcome for one person</dt>
+<dd><strong>No.</strong> One person's measurement is uncertain by {span(error, 1)} milliseconds, as much as the
+difference itself. On this evidence the measure cannot serve as a test for an individual.</dd>
+<dt>Still unknown</dt>
+<dd>Whether the difference in FND is real. Only healthy adults were measured here.</dd>
+<dt>What it means</dt>
+<dd>A study on routine NHS recordings is worth planning. It should plan for 100 to 190 people in each group,
+because first reports tend to overstate effects.</dd>
+</dl>
 
 <div class="tiles">{tile_html}</div>
 
