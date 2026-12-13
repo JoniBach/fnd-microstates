@@ -256,6 +256,8 @@ table{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
 th,td{padding:4px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
 th{color:var(--ink2);font-weight:600}
 li{margin:0 0 6px}
+pre{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 14px;
+overflow-x:auto;font-size:.85rem}
 footer{color:var(--ink2);font-size:.9rem;margin-top:32px;border-top:1px solid var(--grid);padding-top:16px}
 """
 
@@ -451,6 +453,38 @@ different equipment and often has more artefact.</li>
 milliseconds depending on how time points are labelled. These charts use the settings that come closest to
 the published durations.</li>
 </ul>
+
+<h3>How it was built</h3>
+<p>Everything here was done in Python with free, open-source libraries, on an ordinary laptop. Python was
+chosen because it costs nothing to license, is widely used by NHS data teams, and has mature libraries for EEG.
+The published study used MATLAB tools, so this is also a first check that an open Python pipeline can produce
+the same kind of measures.</p>
+<ol>
+<li><strong>Fetch.</strong> <a href="https://pycrostates.readthedocs.io">Pycrostates</a> downloads the
+eyes-closed recordings from the LEMON open dataset, already cleaned by its authors: 61 electrodes, 250 samples
+per second, about eight minutes each.</li>
+<li><strong>Prepare.</strong> <a href="https://mne.tools">MNE-Python</a> reads each recording, filters it and
+re-references it to the average of all electrodes.</li>
+<li><strong>Find the maps.</strong> Pycrostates picks out the moments when the signal across the scalp is
+strongest and clusters the scalp patterns at those moments into {classes} maps for each person (modified
+k-means). A second round of clustering turns those into {classes} maps shared by the whole group.</li>
+<li><strong>Label.</strong> NumPy assigns each moment of each recording to the shared map it most resembles.
+This is repeated on all 61 electrodes and on the 19 clinical positions, at two sampling rates, and on each half
+of the recording.</li>
+<li><strong>Measure.</strong> pandas turns the labels into a mean duration for each class and person, then into
+the agreement figures and study sizes shown above.</li>
+<li><strong>Publish.</strong> A short script with no dependencies draws these charts as SVG and GitHub Actions
+publishes the page on every change.</li>
+</ol>
+<p>Once the recordings were downloaded, the analysis took 42 minutes for {people} recordings on an eight-core laptop with 8 GB of memory, with no
+graphics card. To repeat it:</p>
+<pre><code>pip install mne pycrostates pandas joblib pymatreader
+python experiments/feasibility/run.py --out results --n 48
+python experiments/feasibility/analyse.py --out results</code></pre>
+<p>The code for each step is in the
+<a href="{REPO}/tree/main/experiments/feasibility">experiment folder</a>. This is a one-off experiment. The
+reusable tool, with its own cleaning steps, named classes and a dashboard, is
+<a href="{REPO}/blob/main/docs/requirements.md">planned</a> and not yet built.</p>
 
 <h3>Words</h3>
 <ul>
