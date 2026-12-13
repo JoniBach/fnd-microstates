@@ -46,7 +46,9 @@ proposing.
 4. Compared mean duration for each class across those conditions.
 
 The code is in [experiments/feasibility](../experiments/feasibility). `run.py` downloads the recordings and writes the
-measures, and `analyse.py` writes the summary. No recording or output file is kept in this repository.
+measures, and `analyse.py` writes the summary. No recording is kept in this repository. Two small summary tables are
+kept in `experiments/feasibility/results`, and the [results page](https://jonibach.github.io/fnd-microstates/) shows
+them as charts.
 
 ## Results
 

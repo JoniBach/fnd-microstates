@@ -1,7 +1,8 @@
 """Summarise the quick look: reliability of mean duration, and what a clinical montage costs.
 
 Reads measures.csv and agreement.csv written by run.py and writes summary.csv, one row for
-each frequency band, fitting method and microstate class.
+each frequency band, fitting method and microstate class, and points.csv, one row for each
+person and class in the condition closest to the published study.
 
 Run:  python experiments/feasibility/analyse.py --out <folder>
 """
@@ -17,6 +18,7 @@ import pandas as pd
 
 PUBLISHED_D = 0.62  # Lozzi and colleagues 2026, duration of class G
 Z = 1.959964 + 0.841621  # two-sided 5% test at 80% power
+REPORT_BAND, REPORT_FIT = "2-20", "peaks"  # the condition closest to the published durations
 
 
 def per_group(d: float) -> int:
@@ -33,6 +35,26 @@ def column(m: pd.DataFrame, **where) -> pd.Series:
 def r(a: pd.Series, b: pd.Series) -> float:
     both = pd.concat([a, b], axis=1).dropna()
     return float(np.corrcoef(both.iloc[:, 0], both.iloc[:, 1])[0, 1])
+
+
+def points(m: pd.DataFrame) -> pd.DataFrame:
+    """One row for each person and class, for the charts on the results page."""
+    g = m[(m.band == REPORT_BAND) & (m.fit == REPORT_FIT) & (m.sfreq == 250)]
+    wide = g.pivot_table(
+        index=["subject", "cls"], columns=["montage", "part"], values="duration_ms"
+    )
+    return (
+        pd.DataFrame(
+            {
+                "full_61_ms": wide[("61", "full")],
+                "full_19_ms": wide[("19", "full")],
+                "half1_61_ms": wide[("61", "half1")],
+                "half2_61_ms": wide[("61", "half2")],
+            }
+        )
+        .round(2)
+        .reset_index()
+    )
 
 
 def main() -> None:
@@ -85,6 +107,7 @@ def main() -> None:
         )
     summary = pd.DataFrame(rows)
     summary.to_csv(args.out / "summary.csv", index=False)
+    points(m).to_csv(args.out / "points.csv", index=False)
     pd.set_option("display.width", 250)
     pd.set_option("display.max_columns", 30)
     print(summary.round(2).to_string(index=False))

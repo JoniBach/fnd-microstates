@@ -18,12 +18,15 @@ This repository is public. These rules keep patient data out of it and keep the 
 6. **Analysis is local.** The tool makes no network calls during analysis and has no telemetry.
 7. **Research use only.** Outputs describe measurements and group statistics. They carry a research-use-only notice and
    make no statement about any person's diagnosis.
+8. **Only results from open data are published.** The [results page](https://jonibach.github.io/fnd-microstates/) is
+   built from small summary tables of open recordings, kept in `experiments/feasibility/results`. Nothing derived from
+   patient recordings is ever published there or committed here, including summary tables, charts and counts.
 
 ## Safeguards in the repository
 
 - `.gitignore` excludes the data folders and every common EEG file type.
-- A continuous integration check fails if a file of an EEG type, or a file above a size limit, is added (planned, see
-  the tickets).
+- A continuous integration check fails if a file of an EEG type, or a file above a size limit, is added.
+- The results page is built by a script that reads only the tables named in rule 8.
 - Screenshots in documents are made from open or synthetic data.
 
 ## If the tool is ever used to inform care
