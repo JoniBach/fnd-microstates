@@ -219,6 +219,7 @@ h3{font-size:1.05rem;margin:32px 0 8px}
 p{margin:0 0 12px}
 a{color:inherit}
 .lead{color:var(--ink2);font-size:1.05rem}
+.crumb{color:var(--ink2);font-size:.9rem;margin:0 0 12px}
 .notice{border:1px solid var(--border);border-left:4px solid var(--ink2);background:var(--surface);
 padding:12px 16px;border-radius:6px;margin:16px 0 24px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 24px}
@@ -390,6 +391,8 @@ def page() -> str:
 </head>
 <body>
 <main>
+<p class="crumb">From the <a href="{REPO}">fnd-microstates project on GitHub</a>: open code,
+method and plans.</p>
 <h1>Routine EEG can measure the microstate difference between groups</h1>
 <p class="lead">A first test on open recordings from {people} healthy adults. Cutting a recording from 61
 electrodes to the 19 of routine clinical EEG barely changes how long each microstate lasts.</p>
