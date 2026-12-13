@@ -12,12 +12,13 @@ one hypothesis:
 > (FND) than in comparison groups.
 
 The hypothesis comes from Lozzi and colleagues (2026). Their study compared 39 people with FND with 47 matched healthy
-controls, labelled seven microstate classes (A to G), and found that G was shorter in the FND group. No other class
-differed in duration. The G result tracked symptom severity and separated the groups moderately. Transitions among
-classes A, B and C also differed. The authors state that the G result is too weak to serve as a diagnostic test alone.
+controls and labelled seven microstate classes (A to G). Class G lasted about 2 milliseconds less in the FND group: 54
+against 56 milliseconds, a moderate effect (Cohen's d of 0.62). No other class differed in duration. G duration
+separated the groups with an area under the ROC curve of 0.65, without cross-validation. Its link with symptom severity
+fell just short of significance. Transitions among classes A, B and C also differed. The authors state that the G
+result is too weak to serve as a diagnostic test alone.
 
-These figures are taken from the published abstract. Ticket 1 confirms them, and the method details, against the full
-text.
+The study's method and results are set out in full in [the study method](method-from-paper.md).
 
 ## 2. The questions the tool must help answer
 
@@ -25,7 +26,7 @@ text.
 |---|---|---|
 | Q1 | Can an open Python pipeline produce the seven-class microstate measures that the published MATLAB pipeline produces? | Open data from healthy adults |
 | Q2 | Are the measures stable within one person: across halves of a recording, and across recording lengths? | Open data |
-| Q3 | Do the measures, and class G above all, survive when a recording is reduced to the 19 electrodes of routine clinical EEG? | Open data |
+| Q3 | Do the measures, and class G above all, survive when a recording is reduced to the 19 electrodes and the lower sampling rate of routine clinical EEG? | Open data |
 | Q4 | Does the shorter G duration replicate in a new FND group? | Patient data, with ethics approval |
 | Q5 | Does G duration separate FND from other conditions seen in the same clinics, such as epilepsy? | Patient data, with ethics approval |
 
@@ -74,8 +75,10 @@ Each requirement has an identifier that the tickets refer to.
 
 ### Cleaning and quality
 
-- **R5 Documented cleaning.** Apply a fixed, documented sequence: band-pass filter, bad-channel detection and
-  interpolation, average reference, and artefact handling. The default settings follow the published study (ticket 1).
+- **R5 Documented cleaning.** Apply a fixed, documented sequence that follows the published study by default:
+  band-pass filter from 0.3 to 40 Hz, bad-channel detection and interpolation, independent component analysis with
+  automatic labelling of artefact components, and average reference. Where a recording marks eyes-open and eyes-closed
+  periods, analyse the eyes-closed periods.
 - **R6 Quality report.** For each recording, report its length, the amount of clean data kept, the channels
   interpolated and the share of data rejected.
 - **R7 Minimum quality gate.** Flag recordings that fall below set thresholds, and leave them out of group statistics
@@ -83,17 +86,19 @@ Each requirement has an identifier that the tickets refer to.
 
 ### Microstate analysis
 
-- **R8 Template fitting.** Assign each time point to one of seven classes by fitting published template maps to the
-  recording, so that class G means the same thing here as in the literature.
-- **R9 Data-driven clustering.** As a second mode, find the maps by clustering the recordings themselves (modified
-  k-means at peaks of global field power), then match the result to the published templates and report how well each
-  class matches.
-- **R10 Measures.** For each class in each recording, report mean duration, coverage, occurrence rate and global
-  explained variance.
+- **R8 Fitting fixed maps.** Assign each time point to one of seven classes by fitting a fixed set of maps to the
+  recording. The maps are either published templates or grand-mean maps saved from an earlier run. This is the mode for
+  a single new recording, and it keeps class G the same from one dataset to the next.
+- **R9 Data-driven clustering.** Find the maps by clustering the recordings themselves: modified k-means at peaks of
+  global field power for each recording, then group maps and grand-mean maps. Label the grand-mean maps A to G by their
+  match to the published templates, report how well each class matches, and fit them back to every recording. This is
+  the method of the published study and the default for a group study.
+- **R10 Measures.** For each class in each recording, report mean duration, coverage, occurrence rate, mean global
+  field power and global explained variance.
 - **R11 Transitions.** Report the observed transition probabilities between classes, and the same probabilities
   corrected for how common each class is.
-- **R12 Reduced montage.** Rerun the analysis on a chosen subset of electrodes, with the standard 19-electrode clinical
-  montage built in, to answer Q3.
+- **R12 Reduced montage and sampling rate.** Rerun the analysis on a chosen subset of electrodes, with the standard
+  19-electrode clinical montage built in, and at a lower sampling rate, to answer Q3.
 - **R13 Reliability.** Report split-half agreement within a recording, and how each measure changes as the recording is
   shortened, to answer Q2.
 
@@ -102,7 +107,9 @@ Each requirement has an identifier that the tickets refer to.
 - **R14 Group statistics.** Compare any two groups on each measure, giving the group medians, an effect size with a
   confidence interval, and a p-value from a permutation test.
 - **R15 Multiple comparisons.** Mark the G duration comparison as the single planned test. Correct every other
-  comparison for multiple testing, and label it exploratory.
+  comparison for multiple testing across all classes and measures, and label it exploratory.
+- **R15a Fixed exclusions.** Apply exclusion rules that are set in the settings before the run, and record every
+  recording excluded and the rule that excluded it. No recording is dropped by hand after the results are seen.
 - **R16 Separation.** Report how well G duration separates two groups as an area under the ROC curve with a bootstrap
   confidence interval. Any model with more than one measure must be cross-validated.
 - **R17 Covariates.** Report the association between G duration and a severity score, and allow adjustment for age and
@@ -163,14 +170,17 @@ is not worth proposing, and the plan changes to research-grade recordings.
 | Risk | Effect | Response |
 |---|---|---|
 | Class G cannot be recovered on 19 electrodes | Routine NHS recordings cannot be used | Tested early in M2 on open data |
+| The published difference is about 2 milliseconds, less than one sample of a routine clinical recording | The tool cannot resolve the effect | Reliability and sampling-rate tests in M2, with a simulated effect of the published size |
 | Published templates differ from the maps used in the study | Class G here is not class G there | Ticket 1 confirms the templates; R9 reports match quality |
 | The effect is small or absent on replication | No product follows | The tool still gives a clear answer, which is its purpose |
 | Short G is common to several conditions | The measure cannot support a positive FND diagnosis | Q5 needs clinical comparison groups |
-| Medication or drowsiness changes microstates | False group differences | Recorded as covariates in the manifest; noted in the study outline |
+| Medication or drowsiness changes microstates. In the study, 72% of the FND group took psychoactive medicines against 26% of controls | False group differences | Recorded as covariates in the manifest; comparison groups matched on medication in the study outline |
+| The study group had motor, sensory and cognitive symptoms, with no functional seizures listed | A replication in people with functional seizures tests a different group | The study outline names the symptom types to recruit |
 | Patient data reaches the repository | Harm to patients and a reportable breach | Rules in data governance, a guarded .gitignore and a check in continuous integration |
 
 ## 10. Glossary
 
+- **Back-fitting.** Labelling each moment of a recording with the map it most resembles, from a fixed set of maps.
 - **Coverage.** The share of a recording's time spent in one microstate class.
 - **EEG (electroencephalography).** A recording of the brain's electrical activity from electrodes on the scalp,
   measured in microvolts.
@@ -179,7 +189,7 @@ is not worth proposing, and the plan changes to research-grade recordings.
 - **Global field power.** The spread of voltage across all electrodes at one instant. Microstate maps are most stable at
   its peaks.
 - **Mean duration.** The average time, in milliseconds, that one microstate class lasts before another takes over.
-- **Microstate.** A pattern of voltage across the whole scalp that holds steady for roughly 60 to 120 milliseconds. A
+- **Microstate.** A pattern of voltage across the whole scalp that holds steady for roughly 50 to 120 milliseconds. A
   small number of patterns account for most of a resting recording.
 - **Microstate classes A to G.** The seven patterns described by Custo and colleagues (2017), each linked to a
   different large-scale brain network.
@@ -189,17 +199,20 @@ is not worth proposing, and the plan changes to research-grade recordings.
 - **Resting state.** A recording made while the person sits quietly with no task to do.
 - **ROC curve and area under it.** A measure of how well one number separates two groups. 0.5 is chance and 1.0 is
   perfect.
-- **Template fitting.** Labelling each moment of a recording with the published map it most resembles.
+- **Grand-mean maps.** The average microstate maps across every recording in a study.
+- **Template fitting.** Back-fitting with published maps.
 - **Transition probability.** The chance that one microstate class is followed by another.
 
 ## 11. Sources
 
 - Lozzi I, Concetti C, Stoffel N, and colleagues. Altered microstate dynamics in Functional Neurological Disorder.
-  NeuroImage: Clinical, 2026. [Full text on PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13001049/).
+  NeuroImage: Clinical, 2026. [doi.org/10.1016/j.nicl.2026.103969](https://doi.org/10.1016/j.nicl.2026.103969).
 - Custo A, Van De Ville D, Wells WM, Tomescu MI, Brunet D, Michel CM. Electroencephalographic resting-state networks:
   source localization of microstates. Brain Connectivity, 2017.
+  [doi.org/10.1089/brain.2016.0476](https://doi.org/10.1089/brain.2016.0476).
 - Michel CM, Koenig T. EEG microstates as a tool for studying the temporal dynamics of whole-brain neuronal networks: a
   review. NeuroImage, 2018.
+  [doi.org/10.1016/j.neuroimage.2017.11.062](https://doi.org/10.1016/j.neuroimage.2017.11.062).
 - Babayan A, and colleagues. A mind-brain-body dataset of MRI, EEG, cognition, emotion, and peripheral physiology in
   young and old adults (the LEMON dataset). Scientific Data, 2019.
 - [MNE-Python documentation](https://mne.tools).
