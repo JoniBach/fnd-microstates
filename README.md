@@ -15,13 +15,14 @@ inform the diagnosis or care of any person.
 
 FND is diagnosed on positive clinical signs, such as Hoover's sign or tremor entrainment. A measurable brain signal that
 supports those signs would help clinicians and patients alike. A 2026 study (Lozzi and colleagues, NeuroImage:
-Clinical) reported that, in resting EEG from 39 people with FND and 47 healthy controls, microstate G was shorter in the
-FND group, and that this tracked symptom severity. The authors say the finding is too weak to diagnose anyone alone.
+Clinical) reported that, in resting EEG from 39 people with FND and 47 healthy controls, microstate G lasted about 2
+milliseconds less in the FND group. The authors say the finding is too weak to diagnose anyone alone.
 
 Three questions decide whether the finding could ever be useful in a clinic:
 
 1. Does it replicate in another group of people?
-2. Does it survive on routine clinical EEG, which uses 19 to 21 electrodes instead of the 60 or more used in research?
+2. Does it survive on routine clinical EEG, which uses 19 to 21 electrodes instead of the 64 used in the study, and a
+   lower sampling rate?
 3. Does it separate FND from other conditions seen in the same clinics, such as epilepsy, and not only from healthy
    people?
 
@@ -42,6 +43,7 @@ adults before any patient data is involved.
 - [Requirements](docs/requirements.md): scope, numbered requirements, milestones, glossary and sources.
 - [Feasibility quick look](docs/feasibility-quick-look.md): whether a 2 millisecond difference can be measured on
   routine EEG.
+- [The study method](docs/method-from-paper.md): how the published study was done, what it found, and its limits.
 - [Data governance](docs/data-governance.md): the rules that keep patient data out of this repository.
 - [Issues](../../issues): the planned work, grouped by milestone.
 
